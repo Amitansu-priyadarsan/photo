@@ -22,7 +22,8 @@
 
 body {
   font-family: 'Poppins', sans-serif;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--gradient-romantic);
   min-height: 100vh;
 }

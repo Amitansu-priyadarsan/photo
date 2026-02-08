@@ -268,8 +268,12 @@ function ValentinePage({ onYes, onBack }) {
             } : {}}
             onMouseEnter={handleNoHover}
             onTouchStart={handleNoHover}
-            disabled
-            onClick={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              return false
+            }}
+            type="button"
           >
             {noButtonText}
           </button>
@@ -488,7 +492,8 @@ const timelineEvents = [
     title: "Still Going Strong! 💪❤️",
     description: "7 amazing years and counting forever!",
     image: latestPhoto,
-    emoji: "👑"
+    emoji: "👑",
+    objectFit: "contain"
   }
 ]
 
