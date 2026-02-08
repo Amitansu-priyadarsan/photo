@@ -1,0 +1,572 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --pink-light: #fce4ec;
+  --pink-medium: #f48fb1;
+  --pink-dark: #e91e63;
+  --red-love: #e53935;
+  --red-deep: #c62828;
+  --gold: #ffd700;
+  --white: #ffffff;
+  --gradient-romantic: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 25%, #f48fb1 50%, #ec407a 75%, #e91e63 100%);
+  --gradient-sunset: linear-gradient(135deg, #ff6b6b, #ee5a5a, #ff8e8e, #ffb3b3);
+  --shadow-soft: 0 8px 32px rgba(233, 30, 99, 0.3);
+  --shadow-glow: 0 0 40px rgba(233, 30, 99, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  background: var(--gradient-romantic);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Floating Hearts Animation */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatHeart 8s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatHeart {
+
+  0%,
+  100% {
+    transform: translateY(100vh) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-100px) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Lock Screen Styles */
+.lock-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.lock-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(233, 30, 99, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(244, 143, 177, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 107, 107, 0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.lock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  z-index: 1;
+  padding: 60px 50px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.lock-icon {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, var(--pink-dark), var(--red-love));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.lock-icon svg {
+  width: 60px;
+  height: 60px;
+  fill: white;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 40px rgba(233, 30, 99, 0.4);
+  }
+
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 60px rgba(233, 30, 99, 0.6);
+  }
+}
+
+.lock-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  color: var(--white);
+  text-shadow: 0 0 20px rgba(244, 143, 177, 0.5);
+  text-align: center;
+}
+
+.lock-subtitle {
+  color: var(--pink-medium);
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: -15px;
+}
+
+.password-hint {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: var(--pink-light);
+  opacity: 0.9;
+}
+
+.password-input-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.password-input {
+  width: 250px;
+  padding: 18px 25px;
+  font-size: 1.3rem;
+  text-align: center;
+  border: 2px solid rgba(244, 143, 177, 0.5);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  outline: none;
+  transition: all 0.3s ease;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.password-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2px;
+  text-transform: none;
+}
+
+.password-input:focus {
+  border-color: var(--pink-dark);
+  box-shadow: 0 0 30px rgba(233, 30, 99, 0.4);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.unlock-btn {
+  padding: 15px 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--pink-dark), var(--red-love));
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 10px 30px rgba(233, 30, 99, 0.4);
+}
+
+.unlock-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(233, 30, 99, 0.5);
+}
+
+.unlock-btn:active {
+  transform: translateY(0);
+}
+
+.error-message {
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-10px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+/* Valentine Page Styles */
+.valentine-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-romantic);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.valentine-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  z-index: 1;
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.teddy-container {
+  position: relative;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.teddy {
+  font-size: 150px;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 30px;
+  animation: floatAround 3s ease-in-out infinite;
+}
+
+.heart-float:nth-child(2) {
+  top: -20px;
+  right: -30px;
+  animation-delay: 0.5s;
+}
+
+.heart-float:nth-child(3) {
+  top: 30px;
+  left: -40px;
+  animation-delay: 1s;
+}
+
+.heart-float:nth-child(4) {
+  bottom: 20px;
+  right: -20px;
+  animation-delay: 1.5s;
+}
+
+@keyframes floatAround {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(15deg);
+    opacity: 0.8;
+  }
+}
+
+.valentine-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem;
+  color: var(--red-deep);
+  text-shadow:
+    2px 2px 4px rgba(0, 0, 0, 0.1),
+    0 0 40px rgba(233, 30, 99, 0.3);
+  line-height: 1.2;
+}
+
+.valentine-question {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.5rem;
+  color: white;
+  text-shadow:
+    2px 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 30px rgba(255, 255, 255, 0.3);
+  margin-top: 10px;
+}
+
+.buttons-container {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+  position: relative;
+}
+
+.btn-yes {
+  padding: 20px 60px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+  animation: pulseGreen 2s ease-in-out infinite;
+}
+
+@keyframes pulseGreen {
+
+  0%,
+  100% {
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 15px 50px rgba(76, 175, 80, 0.6);
+  }
+}
+
+.btn-yes:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(76, 175, 80, 0.5);
+}
+
+.btn-no {
+  padding: 20px 60px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #9e9e9e, #616161);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease-out;
+}
+
+.btn-no.running-away {
+  z-index: 999;
+}
+
+/* Celebration Page */
+.celebration-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 25%, #e91e63 50%, #c2185b 75%, #880e4f 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.celebration-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  z-index: 1;
+  text-align: center;
+  animation: zoomIn 0.8s ease-out;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.celebration-emoji {
+  font-size: 120px;
+  animation: heartBeat 1s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.1);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+
+  75% {
+    transform: scale(1.15);
+  }
+}
+
+.celebration-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 4.5rem;
+  color: white;
+  text-shadow:
+    3px 3px 6px rgba(0, 0, 0, 0.2),
+    0 0 50px rgba(255, 255, 255, 0.5);
+}
+
+.celebration-message {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5rem;
+  color: var(--pink-light);
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+/* Confetti Animation */
+.confetti {
+  position: fixed;
+  top: -10px;
+  font-size: 25px;
+  animation: fall linear forwards;
+  z-index: 100;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+  }
+}
+
+/* Sparkle Effect */
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Stars background for lock screen */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
